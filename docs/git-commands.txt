@@ -1,0 +1,50 @@
+diff --git a/settings.py b/settings.py
+index 8f80323..df2e4a7 100644
+--- a/settings.py
++++ b/settings.py
+@@ -1 +1 @@
+-APP_TITLE = "StockFlow Desktop Inventory"
++APP_TITLE = "Temporary demo title"
+diff --git a/settings.py b/settings.py
+index 8f80323..df2e4a7 100644
+--- a/settings.py
++++ b/settings.py
+@@ -1 +1 @@
+-APP_TITLE = "StockFlow Desktop Inventory"
++APP_TITLE = "Temporary demo title"
+ M settings.py
+?? docs/git-commands.txt
+* a6657ce Revert "Demonstrate reversible title change"
+* bf9c1a0 Demonstrate reversible title change
+* eaa954d Add desktop interface and persistent inventory
+*   4aa1064 Resolve title conflict by combining intended wording
+|\  
+| * 9d12e5d Improve inventory window title
+* | 0c8decb Clarify desktop application title
+|/  
+*   1627fbc Merge preventive validation refactor
+|\  
+| * 52c0768 Centralize validation and add independent boundary tests
+|/  
+*   0a17c33 Merge search feature with settings
+|\  
+| * 969973b Add search and low stock filtering
+* | f6ab595 Introduce application settings
+|/  
+*   ad82768 Merge supplier format adapter
+|\  
+| * 35fc946 Adapt inventory to supplier CSV schema
+|/  
+* d7e2cc5 Reject invalid inventory quantities
+* 12c70ba Reproduce negative inventory quantity defect
+* 8a6151f Create baseline inventory and behavior tests
+commit a6657ceef0ee78018c94f4fb43474002c2bda809
+Author: StockFlow project demo <stockflow-demo@example.invalid>
+Date:   Mon Dec 7 18:45:21 2026 +0000
+
+    Revert "Demonstrate reversible title change"
+    
+    This reverts commit bf9c1a0e6548a97c7a1fcb5da46fd8b0d7538b45.
+
+ settings.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
