@@ -51,3 +51,35 @@ def test_low_stock(items):
     from inventory import low_stock
     assert list(low_stock(items, 2)) == ['A1']
     assert low_stock(items, 1) == {}
+
+@pytest.mark.parametrize('quantity', [0, 1, 1000000])
+def test_quantity_boundaries(quantity):
+    assert add_product({}, 'A', 'Item', quantity, 0)['quantity'] == quantity
+
+@pytest.mark.parametrize('price', ['-1', 'NaN', 'Infinity', 'abc'])
+def test_invalid_price(price):
+    with pytest.raises(ValueError, match='price'):
+        add_product({}, 'A', 'Item', 1, price)
+
+@pytest.mark.parametrize('sku,name', [('', 'X'), (' ', 'X'), ('A', ''), ('A', '  ')])
+def test_blank_fields(sku, name):
+    with pytest.raises(ValueError, match='empty'):
+        add_product({}, sku, name, 1, 2)
+
+def test_update(items):
+    from inventory import update_product
+    update_product(items, 'A1', 'Keyboard', 5, '2')
+    assert total_value(items) == Decimal('10')
+
+def test_normalization():
+    data = {}
+    add_product(data, ' a1 ', ' Keyboard ', 1, '2')
+    assert data['A1']['name'] == 'Keyboard'
+
+def test_import_atomic(items, tmp_path):
+    from inventory import import_supplier_csv
+    path = tmp_path / 'bad.csv'
+    path.write_text('item_code,description,units,unit_price\nB2,Mouse,3,2\nC3,Bad,-1,2\n')
+    with pytest.raises(ValueError, match='supplier row'):
+        import_supplier_csv(items, path)
+    assert list(items) == ['A1']

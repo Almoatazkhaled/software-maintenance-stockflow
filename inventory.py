@@ -1,13 +1,32 @@
 """StockFlow inventory domain logic."""
 from decimal import Decimal, InvalidOperation
 
-def add_product(items, sku, name, quantity, price):
+def validate_product(sku, name, quantity, price):
+    if not isinstance(sku, str) or not sku.strip() or not isinstance(name, str) or not name.strip():
+        raise ValueError('SKU and name cannot be empty')
     if type(quantity) is not int or quantity < 0:
         raise ValueError('Invalid quantity')
+    try:
+        amount = Decimal(str(price))
+        if not amount.is_finite() or amount < 0:
+            raise ValueError('Invalid price')
+    except (InvalidOperation, TypeError) as exc:
+        raise ValueError('Invalid price') from exc
+    return sku.strip().upper(), {'name': name.strip(), 'quantity': quantity, 'price': str(amount)}
+
+def add_product(items, sku, name, quantity, price):
+    sku, product = validate_product(sku, name, quantity, price)
     if sku in items:
         raise ValueError('SKU already exists')
-    items[sku] = {'name': name, 'quantity': quantity, 'price': str(price)}
-    return items[sku]
+    items[sku] = product
+    return product
+
+def update_product(items, sku, name, quantity, price):
+    sku, product = validate_product(sku, name, quantity, price)
+    if sku not in items:
+        raise ValueError('SKU not found')
+    items[sku] = product
+    return product
 
 def remove_product(items, sku):
     return items.pop(sku, None) is not None
