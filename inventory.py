@@ -14,3 +14,19 @@ def remove_product(items, sku):
 
 def total_value(items):
     return sum((Decimal(p['price']) * p['quantity'] for p in items.values()), Decimal('0'))
+
+def import_supplier_csv(items, path):
+    """Adapt external supplier headers to the internal inventory format atomically."""
+    import csv
+    staged = dict(items)
+    with open(path, encoding='utf-8-sig', newline='') as stream:
+        reader = csv.DictReader(stream)
+        required = {'item_code', 'description', 'units', 'unit_price'}
+        if not required.issubset(reader.fieldnames or []):
+            raise ValueError('Invalid supplier CSV headers')
+        for row in reader:
+            try:
+                add_product(staged, row['item_code'], row['description'], int(row['units']), row['unit_price'])
+            except (TypeError, ValueError) as exc:
+                raise ValueError('Invalid supplier row') from exc
+    items.update(staged)
