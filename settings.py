@@ -1,1 +1,1 @@
-APP_TITLE = "StockFlow"
+APP_TITLE = "StockFlow Inventory"
