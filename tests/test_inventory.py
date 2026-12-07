@@ -41,3 +41,13 @@ def test_supplier_csv(items, tmp_path):
     import_supplier_csv(items, path)
     assert items['B2']['quantity'] == 3
     assert total_value(items) == Decimal('28.50')
+
+@pytest.mark.parametrize('query, expected', [('key', ['A1']), (' A1 ', ['A1']), ('missing', []), ('', ['A1'])])
+def test_search(items, query, expected):
+    from inventory import search_products
+    assert list(search_products(items, query)) == expected
+
+def test_low_stock(items):
+    from inventory import low_stock
+    assert list(low_stock(items, 2)) == ['A1']
+    assert low_stock(items, 1) == {}
