@@ -1,1 +1,1 @@
-APP_TITLE = "Temporary demo title"
+APP_TITLE = "StockFlow Desktop Inventory"
