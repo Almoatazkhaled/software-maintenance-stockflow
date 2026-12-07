@@ -30,3 +30,10 @@ def import_supplier_csv(items, path):
             except (TypeError, ValueError) as exc:
                 raise ValueError('Invalid supplier row') from exc
     items.update(staged)
+
+def search_products(items, query):
+    query = query.strip().casefold()
+    return {sku: p for sku, p in items.items() if query in sku.casefold() or query in p['name'].casefold()}
+
+def low_stock(items, threshold=5):
+    return {sku: p for sku, p in items.items() if p['quantity'] <= threshold}
