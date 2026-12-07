@@ -28,3 +28,8 @@ def test_remove_missing(items):
 def test_duplicate(items):
     with pytest.raises(ValueError, match='already exists'):
         add_product(items, 'A1', 'Other', 1, '1')
+
+@pytest.mark.parametrize('quantity', [-1, -100])
+def test_reject_negative_quantity(items, quantity):
+    with pytest.raises(ValueError, match='quantity'):
+        add_product(items, 'B2', 'Mouse', quantity, '2')

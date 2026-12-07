@@ -1,0 +1,30 @@
+......FF                                                                 [100%]
+=================================== FAILURES ===================================
+______________________ test_reject_negative_quantity[-1] _______________________
+
+items = {'A1': {'name': 'Keyboard', 'price': '10.50', 'quantity': 2}, 'B2': {'name': 'Mouse', 'price': '2', 'quantity': -1}}
+quantity = -1
+
+    @pytest.mark.parametrize('quantity', [-1, -100])
+    def test_reject_negative_quantity(items, quantity):
+>       with pytest.raises(ValueError, match='quantity'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_inventory.py:34: Failed
+_____________________ test_reject_negative_quantity[-100] ______________________
+
+items = {'A1': {'name': 'Keyboard', 'price': '10.50', 'quantity': 2}, 'B2': {'name': 'Mouse', 'price': '2', 'quantity': -100}}
+quantity = -100
+
+    @pytest.mark.parametrize('quantity', [-1, -100])
+    def test_reject_negative_quantity(items, quantity):
+>       with pytest.raises(ValueError, match='quantity'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_inventory.py:34: Failed
+=========================== short test summary info ============================
+FAILED tests/test_inventory.py::test_reject_negative_quantity[-1] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_inventory.py::test_reject_negative_quantity[-100] - Failed: DID NOT RAISE <class 'ValueError'>
+2 failed, 6 passed in 0.06s
