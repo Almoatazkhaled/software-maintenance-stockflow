@@ -83,3 +83,18 @@ def test_import_atomic(items, tmp_path):
     with pytest.raises(ValueError, match='supplier row'):
         import_supplier_csv(items, path)
     assert list(items) == ['A1']
+
+def test_storage_roundtrip(items, tmp_path):
+    from storage import load_inventory, save_inventory
+    path = tmp_path / 'data.json'
+    save_inventory(items, path)
+    assert load_inventory(path) == items
+
+def test_missing_storage(tmp_path):
+    from storage import load_inventory
+    assert load_inventory(tmp_path / 'missing.json') == {}
+
+def test_update_missing():
+    from inventory import update_product
+    with pytest.raises(ValueError, match='not found'):
+        update_product({}, 'A', 'Item', 1, 2)

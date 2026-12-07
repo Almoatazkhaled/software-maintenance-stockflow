@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/StockFlow
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 31 items
+
+tests/test_inventory.py::test_add PASSED                                 [  3%]
+tests/test_inventory.py::test_remove PASSED                              [  6%]
+tests/test_inventory.py::test_total PASSED                               [  9%]
+tests/test_inventory.py::test_empty_total PASSED                         [ 12%]
+tests/test_inventory.py::test_remove_missing PASSED                      [ 16%]
+tests/test_inventory.py::test_duplicate PASSED                           [ 19%]
+tests/test_inventory.py::test_reject_negative_quantity[-1] PASSED        [ 22%]
+tests/test_inventory.py::test_reject_negative_quantity[-100] PASSED      [ 25%]
+tests/test_inventory.py::test_supplier_csv PASSED                        [ 29%]
+tests/test_inventory.py::test_search[key-expected0] PASSED               [ 32%]
+tests/test_inventory.py::test_search[ A1 -expected1] PASSED              [ 35%]
+tests/test_inventory.py::test_search[missing-expected2] PASSED           [ 38%]
+tests/test_inventory.py::test_search[-expected3] PASSED                  [ 41%]
+tests/test_inventory.py::test_low_stock PASSED                           [ 45%]
+tests/test_inventory.py::test_quantity_boundaries[0] PASSED              [ 48%]
+tests/test_inventory.py::test_quantity_boundaries[1] PASSED              [ 51%]
+tests/test_inventory.py::test_quantity_boundaries[1000000] PASSED        [ 54%]
+tests/test_inventory.py::test_invalid_price[-1] PASSED                   [ 58%]
+tests/test_inventory.py::test_invalid_price[NaN] PASSED                  [ 61%]
+tests/test_inventory.py::test_invalid_price[Infinity] PASSED             [ 64%]
+tests/test_inventory.py::test_invalid_price[abc] PASSED                  [ 67%]
+tests/test_inventory.py::test_blank_fields[-X] PASSED                    [ 70%]
+tests/test_inventory.py::test_blank_fields[ -X] PASSED                   [ 74%]
+tests/test_inventory.py::test_blank_fields[A-] PASSED                    [ 77%]
+tests/test_inventory.py::test_blank_fields[A-  ] PASSED                  [ 80%]
+tests/test_inventory.py::test_update PASSED                              [ 83%]
+tests/test_inventory.py::test_normalization PASSED                       [ 87%]
+tests/test_inventory.py::test_import_atomic PASSED                       [ 90%]
+tests/test_inventory.py::test_storage_roundtrip PASSED                   [ 93%]
+tests/test_inventory.py::test_missing_storage PASSED                     [ 96%]
+tests/test_inventory.py::test_update_missing PASSED                      [100%]
+
+============================== 31 passed in 0.10s ==============================
