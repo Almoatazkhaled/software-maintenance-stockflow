@@ -1,0 +1,12 @@
+Auto-merging settings.py
+CONFLICT (content): Merge conflict in settings.py
+Automatic merge failed; fix conflicts and then commit the result.
+UU settings.py
+?? docs/conflict.txt
+<<<<<<< HEAD
+APP_TITLE = "StockFlow Desktop"
+=======
+APP_TITLE = "StockFlow Inventory"
+>>>>>>> feature/title
+............................                                             [100%]
+28 passed in 0.05s
