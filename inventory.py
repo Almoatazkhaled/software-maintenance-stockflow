@@ -2,6 +2,8 @@
 from decimal import Decimal, InvalidOperation
 
 def add_product(items, sku, name, quantity, price):
+    if type(quantity) is not int or quantity < 0:
+        raise ValueError('Invalid quantity')
     if sku in items:
         raise ValueError('SKU already exists')
     items[sku] = {'name': name, 'quantity': quantity, 'price': str(price)}
