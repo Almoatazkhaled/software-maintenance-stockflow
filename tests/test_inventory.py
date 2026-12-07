@@ -33,3 +33,11 @@ def test_duplicate(items):
 def test_reject_negative_quantity(items, quantity):
     with pytest.raises(ValueError, match='quantity'):
         add_product(items, 'B2', 'Mouse', quantity, '2')
+
+def test_supplier_csv(items, tmp_path):
+    from inventory import import_supplier_csv
+    path = tmp_path / 'supplier.csv'
+    path.write_text('item_code,description,units,unit_price\nB2,Mouse,3,2.50\n', encoding='utf-8')
+    import_supplier_csv(items, path)
+    assert items['B2']['quantity'] == 3
+    assert total_value(items) == Decimal('28.50')
